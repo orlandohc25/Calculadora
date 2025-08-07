@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <script>
+
+          // Función para realizar operaciones
+        function realizarOperacion(num1, num2, operacion) {
+    if (typeof num1 !== "number" || typeof num2 !== "number") {
+        return "Error: los valores deben ser numéricos";
+    }
+
+    // Estructuras condicionales para indicar que la operación a realizar no es válida
+    if (
+        operacion !== "suma" &&
+        operacion !== "resta" &&
+        operacion !== "multiplicacion" &&
+        operacion !== "division"
+    ) {
+        return "Error: operación no válida. Use 'suma', 'resta', 'multiplicacion' o 'division'";
+    }
+
+    // Estructuras condicionales para realizar la operación indicada (operación válida)
+    if (operacion === "suma") {
+        return num1 + num2;
+    } else if (operacion === "resta") {
+        return num1 - num2;
+    } else if (operacion === "multiplicacion") {
+        return num1 * num2;
+    } else if (operacion === "division") {
+        if (num2 === 0) {
+            return "Error: no se puede dividir entre cero";
+        }
+        return num1 / num2;
+    }
+}
+
+    </script>
+
+</body>
+</html>
