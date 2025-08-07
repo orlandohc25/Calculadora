@@ -3,10 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>CALCULADORA</title>
 </head>
 <body>
-    
+   
+    <h2>Cración de calculadora</h2>
     <script>
 
           // Función para realizar operaciones
@@ -40,6 +41,31 @@
     }
 }
 
+    // Bucle para múltiples operaciones
+let operacionUsuario = "";
+
+while (operacionUsuario !== "salir") {
+    operacionUsuario = prompt("Ingrese la operación a realizar (suma, resta, multiplicacion, division) o escriba 'salir' para terminar:");
+
+    if (operacionUsuario === "salir") {
+        alert("Muchas Gracias, Usted ha finalizado el programa. Feliz día");
+        break;
+    }
+
+   // Solicitar los números al usuario
+    let num1 = parseFloat(prompt("Ingrese el primer número:"));
+    let num2 = parseFloat(prompt("Ingrese el segundo número:"));
+
+    // Validar que se ingresaron números válidos
+    if (isNaN(num1) || isNaN(num2)) {
+        alert("Error: debe ingresar valores numéricos válidos.");
+        continue; // Vuelve al inicio del bucle
+    }
+
+    // Ejecutar la operación
+    let resultado = realizarOperacion(num1, num2, operacionUsuario);
+    alert("El resultado es: " + resultado);
+}
     </script>
 
 </body>
